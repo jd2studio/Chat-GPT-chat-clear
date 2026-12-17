@@ -1,0 +1,35 @@
+
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Auto Cleanup",
+  "description": "Review inactive ChatGPT conversations and uploaded files before cleanup.",
+  "version": "0.2.0",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "ChatGPT Auto Cleanup",
+    "default_popup": "index.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

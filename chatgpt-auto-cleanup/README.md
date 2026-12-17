@@ -1,0 +1,53 @@
+# ChatGPT Auto Cleanup
+
+Chrome Manifest V3 extension built with React, TypeScript, Vite and Tailwind-ready styling.
+
+## Phase 1 status
+
+- [x] Manifest V3 configuration
+- [x] React + TypeScript popup UI
+- [x] Settings page
+- [x] Local settings storage
+- [x] Daily alarm scaffold
+- [x] ChatGPT content-script scaffold
+- [ ] Chat discovery
+- [ ] Uploaded-file discovery
+- [ ] Inactivity calculation
+- [ ] Review queue and confirmation
+- [ ] Deletion integration
+
+**Safety:** Phase 1 does not read, upload, archive, or delete any ChatGPT content. The daily alarm only records when it runs. The interface is a foundation, not a functioning cleanup engine.
+
+## Requirements
+
+- Node.js 20+
+- Google Chrome
+
+## Install dependencies and build
+
+```bash
+npm install
+npm run build
+```
+
+## Load in Chrome
+
+1. Open `chrome://extensions`.
+2. Enable **Developer mode**.
+3. Choose **Load unpacked**.
+4. Select the project `dist` folder after building.
+
+## Development
+
+```bash
+npm run dev
+```
+
+The Vite development server is for UI development. Chrome extension APIs are available in the built extension, not in a normal browser tab.
+
+## Important technical notes
+
+- Chrome alarms are best-effort and may run later than scheduled.
+- The extension can only run while Chrome is available; it cannot guarantee cleanup while the browser is closed.
+- ChatGPT does not provide a general public API for deleting arbitrary conversations and Library files. Future discovery and deletion must be validated against the live UI and current platform behavior.
+- Use the review-first workflow. Do not implement unattended deletion until candidate detection, exclusions, backups, and confirmation are tested.
