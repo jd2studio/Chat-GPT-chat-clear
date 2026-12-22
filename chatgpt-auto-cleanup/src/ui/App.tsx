@@ -292,11 +292,15 @@ const unknownConversations = conversations.filter(
                  item => item.update_time === null
                 ).length}
               </strong>
-              <span>Dates unavailable</span>
+              <span>Dates unknown</span>
             </div>
           </div>
 
         </div>
+
+        {estimatedConversations.length > 0 && (
+          <p className="last-scan">{estimatedConversations.length} conversations have approximate sidebar date groups. They are not marked eligible for cleanup.</p>
+        )}
 
         {conversations.length === 0 ? (
 
