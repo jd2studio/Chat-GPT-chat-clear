@@ -1,9 +1,8 @@
-
 {
   "manifest_version": 3,
   "name": "ChatGPT Auto Cleanup",
-  "description": "Review inactive ChatGPT conversations and uploaded files before cleanup.",
-  "version": "0.2.0",
+  "description": "Read-only discovery of conversations loaded in the ChatGPT sidebar.",
+  "version": "0.3.1",
   "permissions": [
     "storage",
     "alarms",
@@ -28,7 +27,9 @@
         "https://chatgpt.com/*",
         "https://chat.openai.com/*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ]
