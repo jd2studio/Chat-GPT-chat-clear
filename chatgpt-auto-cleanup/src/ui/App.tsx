@@ -24,11 +24,12 @@ import {
 
 const INACTIVITY_DAYS = 90;
 
-function getInactivityStatus(updatedAt: number | null) {
+function getInactivityStatus(updatedAt: number | null, dateIsEstimate = false) {
   if (!updatedAt) return { status: "unknown", label: "Date unavailable" };
   const timestamp = updatedAt < 100000000000 ? updatedAt * 1000 : updatedAt;
   const days = Math.floor((Date.now() - timestamp) / 86400000);
-  if (days >= 90) return { status: "eligible", label: `${days} days inactive` };
+  if (days >= 90 && !dateIsEstimate) return { status: "eligible", label: `${days} days inactive` };
+  if (dateIsEstimate) return { status: "estimated", label: "Approximate date only" };
   return { status: "active", label: `${days} days ago` };
 }
 
@@ -129,15 +130,15 @@ export default function App() {
   const inactivityDays = settings?.inactivityDays ?? 90;
 
   const eligibleConversations = conversations.filter(
-  item => getInactivityStatus(item.update_time).status === "eligible"
+  item => getInactivityStatus(item.update_time, item.date_is_estimate).status === "eligible"
 );
 
 const activeConversations = conversations.filter(
-  item => getInactivityStatus(item.update_time).status === "active"
+  item => getInactivityStatus(item.update_time, item.date_is_estimate).status === "active"
 );
 
 const unknownConversations = conversations.filter(
-  item => getInactivityStatus(item.update_time).status === "unknown"
+  item => getInactivityStatus(item.update_time, item.date_is_estimate).status === "unknown"
 );
 
   return (
