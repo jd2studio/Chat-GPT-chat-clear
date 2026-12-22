@@ -61,3 +61,13 @@ The Vite development server is for UI development. Chrome extension APIs are ava
 - Sidebar date groups are not currently parsed reliably; activity dates remain unknown unless a supported DOM hint is present. Unknown and estimated dates must never be treated as confirmed inactivity candidates.
 - The scanner is read-only. It does not delete, archive, or modify conversations.
 - This change has been committed to source. A production build and live Chrome test are still required before calling the scanner verified.
+
+## Online conversation discovery (v0.3.1)
+
+- Reads conversation links and titles from the currently loaded ChatGPT sidebar DOM.
+- Does not call private conversation APIs or read cookies, authorization headers, or session tokens.
+- Scrolls the sidebar for a limited number of rounds and deduplicates entries by conversation ID.
+- Coverage is limited to entries rendered by the sidebar during the scan. It is not a guaranteed account-wide inventory.
+- Exact activity timestamps are unavailable from the DOM. Date groups may be shown as rough estimates only; unknown dates must not be classified as inactive.
+- The scanner is read-only and does not delete or archive conversations.
+- Source changes have been committed. A production build and live Chrome test are still required before this scanner can be considered verified.
