@@ -129,17 +129,7 @@ export default function App() {
 
   const inactivityDays = settings?.inactivityDays ?? 90;
 
-  const eligibleConversations = conversations.filter(
-  item => getInactivityStatus(item.update_time, item.date_is_estimate).status === "eligible"
-);
 
-const activeConversations = conversations.filter(
-  item => getInactivityStatus(item.update_time, item.date_is_estimate).status === "active"
-);
-
-const unknownConversations = conversations.filter(
-  item => getInactivityStatus(item.update_time, item.date_is_estimate).status === "unknown"
-);
 
   return (
     <main className="app-shell dashboard-shell">
@@ -232,7 +222,7 @@ const unknownConversations = conversations.filter(
           <div className="scanner-description">
             <h3>Scan your ChatGPT workspace</h3>
             <p>
-              Discover loaded conversation titles, links, and sidebar date-group estimates. No private API or session credentials are used.
+              Discover conversations currently loaded in the ChatGPT sidebar. No private API or session credentials are used.
             </p>
           </div>
 
