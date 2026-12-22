@@ -22,7 +22,7 @@ import {
 } from "../types";
 
 
-// Activity dates from sidebar groups are approximate; exact activity dates are not exposed in the DOM.
+const INACTIVITY_DAYS = 90;
 
 function getInactivityStatus(
   updatedAt: number | null
@@ -127,6 +127,7 @@ export default function App() {
 
       setConversations(result.conversations || []);
       setLastScan(result.scannedAt);
+      if (result.warning) setError(result.warning);
 
     } catch (err) {
       setError(
@@ -352,8 +353,7 @@ const unknownConversations = conversations.filter(
                 <div className="conversation-item-content">
                   <strong>{item.title}</strong>
                   <span>
-                    {item.update_time ? "Sidebar date estimate" : "Activity date unknown"} · ID:{" "}
-                    {item.id.slice(0, 8)}
+                    {item.update_time ? "Approximate sidebar date" : "Activity date unknown"} · ID: {item.id.slice(0, 8)}
                   </span>
                 </div>
 
