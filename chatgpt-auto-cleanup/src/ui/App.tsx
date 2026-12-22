@@ -22,7 +22,7 @@ import {
 } from "../types";
 
 
-const INACTIVITY_DAYS = 90;
+// Activity dates from sidebar groups are approximate; exact activity dates are not exposed in the DOM.
 
 function getInactivityStatus(
   updatedAt: number | null
@@ -255,8 +255,7 @@ const unknownConversations = conversations.filter(
           <div className="scanner-description">
             <h3>Scan your ChatGPT workspace</h3>
             <p>
-              Discover conversation titles and IDs
-              from the visible ChatGPT sidebar.
+              Discover loaded conversation titles, links, and sidebar date-group estimates. No private API or session credentials are used.
             </p>
           </div>
 
@@ -353,7 +352,7 @@ const unknownConversations = conversations.filter(
                 <div className="conversation-item-content">
                   <strong>{item.title}</strong>
                   <span>
-                    Activity date unavailable · ID:{" "}
+                    {item.update_time ? "Sidebar date estimate" : "Activity date unknown"} · ID:{" "}
                     {item.id.slice(0, 8)}
                   </span>
                 </div>
