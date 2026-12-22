@@ -24,38 +24,13 @@ import {
 
 const INACTIVITY_DAYS = 90;
 
-function getInactivityStatus(
-  updatedAt: number | null
-) {
-  if (!updatedAt) {
-    return {
-      status: "unknown",
-      label: "Date unavailable"
-    };
-  }
-
-  const timestamp =
-    updatedAt < 100000000000
-      ? updatedAt * 1000
-      : updatedAt;
-
-  const days = Math.floor(
-    (Date.now() - timestamp) / 86400000
-  );
-
-  if (days >= INACTIVITY_DAYS) {
-    return {
-      status: "eligible",
-      label: `${days} days inactive`
-    };
-  }
-
-  return {
-    status: "active",
-    label: `${days} days ago`
-  };
+function getInactivityStatus(updatedAt: number | null) {
+  if (!updatedAt) return { status: "unknown", label: "Date unavailable" };
+  const timestamp = updatedAt < 100000000000 ? updatedAt * 1000 : updatedAt;
+  const days = Math.floor((Date.now() - timestamp) / 86400000);
+  if (days >= 90) return { status: "eligible", label: `${days} days inactive` };
+  return { status: "active", label: `${days} days ago` };
 }
-
 
 export default function App() {
   const [settings, setSettings] =
